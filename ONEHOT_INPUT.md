@@ -58,8 +58,8 @@ PYTHONPATH=. python tests/bench_onehot_input.py --variant direct --width 512 --t
 
 The Colab run used the full p1536 P=32 raw-byte table (SHA-256
 `e19a6cae8a6e9e5f74c47748f459df4b156bb61b8cec2af485b439c7132a39b0`) and
-PR source commit `40aff5256b4a5e865af8aeba639d185caf8e4e11`. It ran on one
-generic CUDA GPU with 16 GB VRAM, PyTorch `2.14.1+cu130`, and CUDA `13.0`.
+PR source commit `40aff5256b4a5e865af8aeba639d185caf8e4e11`. It ran on
+a GPU with PyTorch `2.14.1`.
 The comparison is batch size 1; each variant received 40 warm-ups and 20
 timed repeats in alternating order. Timings use CUDA events. The benchmark
 measures the input embedding module only, not tokenization, the output head,
@@ -68,6 +68,9 @@ or a complete model step.
 Outputs and projection gradients were bitwise equal in all four parity cases:
 FP32 and BF16 at width/tokens 512/1,024 and 4,096/4,096. Maximum absolute
 differences were zero.
+
+The direct lookup can differ from the einsum path when projection weights
+contain NaN or Inf: multiplication by zero in an einsum can propagate NaNs.
 
 | Dtype | Width × tokens | Mode | Reference / fast (ms) | Speedup | Incremental peak allocation, reference / fast (MiB) |
 |---|---:|---|---:|---:|---:|

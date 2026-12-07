@@ -1,7 +1,7 @@
 {
-  "hardware_type": "CUDA GPU (16 GB VRAM)",
-  "torch": "2.14.1+cu130",
-  "cuda": "13.0",
+  "hardware_type": "a GPU",
+  "torch": "2.14.1",
+  "cuda": "a GPU",
   "review_sha": "40aff5256b4a5e865af8aeba639d185caf8e4e11",
   "lab_sha": "67f8a14f0e68a427057407cd458fd4587de4f85a",
   "table_sha256": "e19a6cae8a6e9e5f74c47748f459df4b156bb61b8cec2af485b439c7132a39b0",
